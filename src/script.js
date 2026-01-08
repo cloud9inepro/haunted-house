@@ -35,7 +35,6 @@ loadingManager.onError = () =>{
 // loading textures
 const Loader = new THREE.TextureLoader(loadingManager)
 
- 
 
 // sky
 const sky = Loader.load('/textures/sky/galaxy.jpg')
@@ -48,6 +47,11 @@ let ghostSkull;
 let chair;
 let tree;
 let shovel;
+let brokenCar;
+let logAxe;
+let coffin;
+let deadTree;
+let graveStone;
 
 // fog
 const fog = new THREE.Fog('#262837', 1, 17)
@@ -81,13 +85,46 @@ const GLTFloader = new GLTFLoader()
  })
   GLTFloader.load('/models/shovel.glb', (gltf) => {
     shovel = gltf.scene;
-    shovel.position.set(4.4, 0.8, 2.4)
-    // ghostSkull.rotation.y = Math.PI / 2
+    shovel.position.set(1.1, 0.8, -4)
+    shovel.rotation.y = Math.PI
     shovel.scale.set(0.5, 0.5, 0.5)
-    shovel.castShadow = true
     scene.add(shovel)
  })
- 
+ GLTFloader.load('/models/brokenCar.glb', (gltf) => {
+    brokenCar = gltf.scene;
+    brokenCar.position.set(4.4, 0, -5)
+    // ghostSkull.rotation.y = Math.PI / 2
+    brokenCar.scale.set(0.5, 0.5, 0.5)
+    scene.add(brokenCar)
+ })
+ GLTFloader.load('/models/logAxe.glb', (gltf) => {
+    logAxe = gltf.scene;
+    logAxe.position.set(-5, 0.28, 5)
+    // ghostSkull.rotation.y = Math.PI / 2
+    logAxe.scale.set(5, 5, 5)
+    scene.add(logAxe)
+ })
+  GLTFloader.load('/models/deadTree.glb', (gltf) => {
+    deadTree = gltf.scene;
+    deadTree.position.set(-7, 0.28, 5)
+    // ghostSkull.rotation.y = Math.PI / 2
+    deadTree.scale.set(0.5, 0.5, 0.5)
+    scene.add(deadTree)
+ })
+  GLTFloader.load('/models/coffin.glb', (gltf) => {
+    coffin = gltf.scene;
+    coffin.position.set(0, -0.3, -4)
+    coffin.rotation.y = 2
+    coffin.scale.set(0.5, 0.5, 0.5)
+    scene.add(coffin)
+ })
+  GLTFloader.load('/models/graveStone.glb', (gltf) => {
+    graveStone = gltf.scene;
+    graveStone.position.set(-1, -0.3, -3.6)
+    graveStone.rotation.y = 2
+    graveStone.scale.set(0.5, 0.5, 0.5)
+    scene.add(graveStone)
+ })
 /**
  * Textures
  */
@@ -128,6 +165,9 @@ grassColorTexture.wrapT = THREE.RepeatWrapping
 grassNormalTexture.wrapT = THREE.RepeatWrapping
 grassRoughnessTexture.wrapT = THREE.RepeatWrapping
 
+// roof textures
+const roofColorTexture = Loader.load('/textures/roof/roof.jpg')
+
 
 
 /**
@@ -155,7 +195,9 @@ house.add(walls)
 // roof
 const roof = new THREE.Mesh(
     new THREE.ConeGeometry(3.5, 1, 4),
-    new THREE.MeshStandardMaterial({color: '#b35f45'})
+    new THREE.MeshStandardMaterial({
+        map: roofColorTexture
+    })
 )
 roof.rotation.y = Math.PI * 0.25
 roof.position.y = 2.5 + 0.5
@@ -257,7 +299,7 @@ gui.add(ambientLight, 'intensity').min(0).max(1).step(0.001)
 scene.add(ambientLight)
 
 // Directional light
-const moonLight = new THREE.DirectionalLight('#b9d5ff', 0.12)
+const moonLight = new THREE.DirectionalLight('#b9d5ff', 0.20)
 moonLight.position.set(4, 5, - 2)
 gui.add(moonLight, 'intensity').min(0).max(1).step(0.001)
 gui.add(moonLight.position, 'x').min(- 5).max(5).step(0.001)
